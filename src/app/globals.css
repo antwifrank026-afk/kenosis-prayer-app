@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0f0c1e;
+  color: #e8dcc8;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #3d2d6e; border-radius: 4px; }
+
+.tab-btn {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(212,175,55,0.3);
+  background: transparent;
+  color: #a89060;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.15s;
+  font-family: Georgia, serif;
+}
+.tab-btn:hover { border-color: rgba(212,175,55,0.6); color: #d4af37; }
+.tab-btn.active {
+  background: rgba(212,175,55,0.15);
+  border-color: #d4af37;
+  color: #d4af37;
+}
+
+.member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.07);
+  margin-bottom: 5px;
+  background: rgba(255,255,255,0.03);
+  transition: all 0.15s;
+}
+.member-row.present { background: rgba(34,197,94,0.07); border-color: rgba(34,197,94,0.2); }
+.member-row.absent  { background: rgba(239,68,68,0.07);  border-color: rgba(239,68,68,0.2); }
+
+.att-btn {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.15s;
+  color: #e8dcc8;
+}
+.att-btn.present { background: #22c55e; border-color: #22c55e; color: #fff; }
+.att-btn.absent  { background: #ef4444; border-color: #ef4444; color: #fff; }
+
+.prayer-point {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  border-left: 3px solid #d4af37;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #e8dcc8;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #d4af37, #b8962e);
+  color: #0f0c1e;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  font-family: Georgia, serif;
+  transition: opacity 0.15s;
+}
+.primary-btn:hover { opacity: 0.85; }
+.primary-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.ghost-btn {
+  background: transparent;
+  color: #a89060;
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 8px;
+  padding: 9px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: Georgia, serif;
+  transition: all 0.15s;
+}
+.ghost-btn:hover { border-color: rgba(212,175,55,0.6); color: #d4af37; }
+
+.stat-card {
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-align: center;
+  flex: 1;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+input, textarea, select {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  color: #e8dcc8;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,175,55,0.25);
+  border-radius: 8px;
+  padding: 9px 13px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, textarea:focus, select:focus { border-color: rgba(212,175,55,0.6); }
+select option { background: #1a1045; color: #e8dcc8; }
+
+.chat-bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 82%;
+  white-space: pre-wrap;
+}
+.bubble-bot {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px 12px 12px 12px;
+  color: #e8dcc8;
+}
+.bubble-user {
+  background: rgba(212,175,55,0.15);
+  border: 1px solid rgba(212,175,55,0.25);
+  border-radius: 12px 4px 12px 12px;
+  color: #d4af37;
+  margin-left: auto;
+}
+
+.chip {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,175,55,0.2);
+  color: #a89060;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+  font-family: Georgia, serif;
+}
+.chip:hover { border-color: rgba(212,175,55,0.5); color: #d4af37; }
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  color: #a89060;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+.badge-present { background: rgba(34,197,94,0.15); color: #86efac; }
+.badge-absent  { background: rgba(239,68,68,0.15);  color: #fca5a5; }
+.badge-unmarked{ background: rgba(255,255,255,0.08); color: #a89060; }
